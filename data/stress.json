@@ -1,0 +1,5 @@
+[
+  ["We received the full chart but the medication log is absent.", "uncertain"],
+  ["All requested records are in except the imaging report.", "missing"],
+  ["The vault inventory is incomplete and the full packet is missing.", "uncertain"]
+]

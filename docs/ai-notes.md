@@ -29,3 +29,12 @@ were designed for a smoke evaluation, not randomly sampled or independently
 annotated. The tests are not an estimate of live performance or bias. Future
 evaluation needs authorized, redacted examples representing real formats,
 language variation, conflicting versions and mixed-intent messages.
+
+Three additional stress probes in `data/stress.json` exposed two directionally
+important errors. The model suggested **received** for a mixed note whose
+first phrase mentioned the full chart but whose final phrase said a medication
+log was absent. It suggested **missing** for an unrelated inventory note
+because of vocabulary overlap. These misses were documented rather than tuning
+thresholds on the evaluation probes. Both suggestions remain unreviewed and
+cannot assign or close work. A broader test corpus is a higher priority than
+improving the smoke-test score.

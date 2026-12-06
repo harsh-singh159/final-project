@@ -15,6 +15,13 @@ def main():
         correct += predicted == expected
         print(f"{'PASS' if predicted==expected else 'MISS':4} expected={expected:9} got={predicted:9} | {note} | {signal}")
     print(f"Exact label agreement: {correct}/{len(tests)}")
+    print("Additional stress probes (separate from the nine cases above):")
+    stress = json.loads(TRAIN.with_name("stress.json").read_text())
+    assert {t.casefold() for t,_ in stress}.isdisjoint(
+        {n.casefold() for notes in training.values() for n in notes} | {t.casefold() for t,_ in tests})
+    for note, expected in stress:
+        predicted, signal = model.suggest(note)
+        print(f"{'PASS' if predicted==expected else 'MISS':4} expected={expected:9} got={predicted:9} | {note} | {signal}")
     print("Designed synthetic cases only; not an estimate of real-world accuracy.")
 
 if __name__ == "__main__":

@@ -1,0 +1,4 @@
+Local service timing | Python 3.12.16 | synthetic SQLite only | n=30 each
+Candidate registration, including model and commit: median 0.21 ms; max 0.42 ms
+Matter view, 30 items: median 0.44 ms; max 0.77 ms
+Service-only measurements on one machine; no network, browser draw or concurrent load.
