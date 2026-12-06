@@ -125,7 +125,7 @@ class Workflow:
             raise ValueError("Item not found in this matter.")
         return dict(row)
 
-    def act(self, actor, matter, key, action, *, reason="", category="", owner="", due="", next_action=""):
+    def act(self, actor, matter, key, action, *, reason="", category="", owner="", due="", next_action="", support=""):
         roles = {"review":"staff","reject":"staff","assign":"staff","resolve":"staff",
                  "escalate":"staff","acknowledge":"attorney"}
         if action not in roles:
@@ -149,8 +149,12 @@ class Workflow:
                 self._access(owner,matter,"staff")
                 new.update(status="assigned",owner=owner,due=self._date(due),
                            next_action=self._text(next_action,"Next operational action",160))
-            elif action == "resolve" and state == "assigned" and before["category"] in ("missing","received"):
-                new.update(status="resolved")
+            elif action == "resolve" and state == "assigned" and before["category"] == "received":
+                link = db.execute("SELECT id, ref, version FROM source WHERE id=? AND matter=?",
+                                  (support,matter)).fetchone()
+                if not link:
+                    raise ValueError("Select supporting evidence from this matter.")
+                new.update(status="resolved", evidence_source=dict(link))
             elif action == "escalate" and state in ("candidate","reviewed","assigned"):
                 new.update(status="attorney_review",owner=None,due=None,next_action=None)
             elif action == "acknowledge" and state == "attorney_review":

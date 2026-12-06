@@ -78,7 +78,7 @@ def render(workflow, token, actor, matter, error=""):
                 path.append(("reject","Reject candidate"))
             if status in ("reviewed","assigned") and i["category"] in ("missing","received"):
                 path.append(("assign","Assign or reassign"))
-            if status == "assigned":
+            if status == "assigned" and i["category"] == "received":
                 path.append(("resolve","Resolve operational task"))
         if role == "attorney" and status == "attorney_review":
             path.append(("acknowledge","Acknowledge handoff only"))
@@ -100,6 +100,8 @@ def render(workflow, token, actor, matter, error=""):
             if action == "assign":
                 content += '<label>Responsible staff'+pick("owner",[(k,v[0]) for k,v in PEOPLE.items() if v[1]=="staff" and matter in v[2]],i["owner"])+'</label>'
                 content += field("due","Operational due date",i["due"] or "", "date") + field("next_action","Next operational action",i["next_action"] or "")
+            if action == "resolve":
+                content += '<label>Supporting source'+pick("support",[(str(j["source_id"]),f"{j['ref']} v{j['version']}") for j in items])+'</label>'
             content += field("reason","Reason or follow-up note") + f"<button>{name}</button></form></details>"
         content += "<details><summary>Audit history</summary><ol>"
         for event in i["history"]:
@@ -178,7 +180,7 @@ def create_server(workflow, port=8000):
                                       body=args.get("body",""))
                 else:
                     workflow.act(actor,matter,int(args.get("item","0")),action,
-                                 **{k:args.get(k,"") for k in ("reason","category","owner","due","next_action")})
+                                 **{k:args.get(k,"") for k in ("reason","category","owner","due","next_action","support")})
             except (ValueError,PermissionError) as error:
                 self.screen(args,403 if isinstance(error,PermissionError) else 400,str(error))
                 return

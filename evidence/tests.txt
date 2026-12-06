@@ -1,0 +1,15 @@
+test_candidate_and_provenance (test_coordinator.WorkflowTests.test_candidate_and_provenance) ... ok
+test_cannot_resolve_unreviewed (test_coordinator.WorkflowTests.test_cannot_resolve_unreviewed) ... ok
+test_cross_matter_permissions_and_foreign_id (test_coordinator.WorkflowTests.test_cross_matter_permissions_and_foreign_id) ... ok
+test_duplicate_and_version_immutability (test_coordinator.WorkflowTests.test_duplicate_and_version_immutability) ... ok
+test_invalid_due_has_no_side_effect (test_coordinator.WorkflowTests.test_invalid_due_has_no_side_effect) ... ok
+test_local_web_post_and_view (test_coordinator.WorkflowTests.test_local_web_post_and_view) ... ok
+test_model_outage_preserves_record_and_review (test_coordinator.WorkflowTests.test_model_outage_preserves_record_and_review) ... ok
+test_reject_and_legal_handoff_roles (test_coordinator.WorkflowTests.test_reject_and_legal_handoff_roles) ... ok
+test_review_assign_reassign_timing_and_provenance_of_resolution (test_coordinator.WorkflowTests.test_review_assign_reassign_timing_and_provenance_of_resolution) ... ok
+test_unsupported_and_mixed_language (test_coordinator.WorkflowTests.test_unsupported_and_mixed_language) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.046s
+
+OK

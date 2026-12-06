@@ -1,0 +1,13 @@
+Synthetic matter DEMO-101 | demo date 2026-12-06
+1. Source registration creates only candidates
+  FAX-14 v1 | AI=missing | state=candidate | staff=— | owner=— | due=— | —
+  PORTAL-9 v1 | AI=conflict | state=candidate | staff=— | owner=— | due=— | —
+  NOTE-5 v1 | AI=uncertain | state=candidate | staff=— | owner=— | due=— | —
+2. Staff reviews and assigns the missing report
+  FAX-14 v1 | AI=missing | state=assigned | staff=missing | owner=riley | due=2026-12-05 | Overdue
+3. Staff routes conflicting dates without picking a date
+  PORTAL-9 v1 | AI=conflict | state=attorney_review | staff=conflict | owner=— | due=— | —
+  Staff acknowledgement: blocked
+  PORTAL-9 v1 | AI=conflict | state=attorney_acknowledged | staff=conflict | owner=— | due=— | —
+4. Staff confirms the new packet, corrects the category and resolves the administrative task
+  FAX-14 v1 | AI=missing | state=resolved | staff=received | owner=riley | due=2026-12-05 | —

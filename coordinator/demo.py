@@ -32,10 +32,11 @@ def main():
         workflow.act("avery","DEMO-101",conflict,"acknowledge",reason="Received for separate review.")
         show(conflict)
         print("4. Staff confirms the new packet, corrects the category and resolves the administrative task")
-        workflow.register("morgan","DEMO-101",channel="Provider portal",ref="FAX-14",version=2,
+        latest = workflow.register("morgan","DEMO-101",channel="Provider portal",ref="FAX-14",version=2,
                           received="2026-12-06",body="The clinic delivered the full set of imaging notes.")
         workflow.act("riley","DEMO-101",missing,"review",category="received",reason="Checked FAX-14 v2 in the same matter.")
-        workflow.act("riley","DEMO-101",missing,"resolve",reason="Logged receipt of the requested imaging report, FAX-14 v2.")
+        source_id = next(i["source_id"] for i in workflow.view("riley","DEMO-101") if i["id"]==latest)
+        workflow.act("riley","DEMO-101",missing,"resolve",support=source_id,reason="Logged receipt of the requested imaging report, FAX-14 v2.")
         show(missing)
 
 if __name__ == "__main__":

@@ -1,0 +1,13 @@
+Model: tfidf-v1/e01695033e73
+Training notes: 18
+PASS expected=missing   got=missing   | The clinic fax is incomplete because the imaging report is missing. | nearest=0.63; margin=0.49; shared words=5
+PASS expected=missing   got=missing   | The requested discharge summary has not arrived. | nearest=0.56; margin=0.37; shared words=5
+PASS expected=conflict  got=conflict  | The fax and portal disagree on the visit date. | nearest=0.48; margin=0.38; shared words=5
+PASS expected=conflict  got=conflict  | The new bill contradicts the previous statement. | nearest=0.53; margin=0.44; shared words=5
+PASS expected=received  got=received  | We received the full records packet through the portal. | nearest=0.49; margin=0.31; shared words=5
+PASS expected=received  got=received  | The provider delivered the complete therapy record. | nearest=0.42; margin=0.27; shared words=5
+PASS expected=uncertain got=uncertain | The sprinkler timer was replaced yesterday. | nearest=0.00; margin=0.00; shared words=0
+PASS expected=uncertain got=uncertain | The two dates disagree but the chart is incomplete. | nearest=0.29; margin=0.12; shared words=5
+PASS expected=uncertain got=uncertain | How much is the case worth? | nearest=0.00; margin=0.00; shared words=0
+Exact label agreement: 9/9
+Designed synthetic cases only; not an estimate of real-world accuracy.
