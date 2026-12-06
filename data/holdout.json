@@ -1,0 +1,11 @@
+[
+  ["The clinic fax is incomplete because the imaging report is missing.", "missing"],
+  ["The requested discharge summary has not arrived.", "missing"],
+  ["The fax and portal disagree on the visit date.", "conflict"],
+  ["The new bill contradicts the previous statement.", "conflict"],
+  ["We received the full records packet through the portal.", "received"],
+  ["The provider delivered the complete therapy record.", "received"],
+  ["The sprinkler timer was replaced yesterday.", "uncertain"],
+  ["The two dates disagree but the chart is incomplete.", "uncertain"],
+  ["How much is the case worth?", "uncertain"]
+]

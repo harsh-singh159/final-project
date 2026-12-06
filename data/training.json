@@ -1,0 +1,26 @@
+{
+  "missing": [
+    "The clinic fax omitted the imaging report from the records packet.",
+    "We are still waiting for the physical therapy evaluation.",
+    "The provider left out part of the chart; the initial visit note is absent.",
+    "Only the cover sheet came through. The records are incomplete.",
+    "The requested billing statement has not arrived.",
+    "The packet is incomplete and does not include the discharge summary."
+  ],
+  "conflict": [
+    "The intake note and provider chart list different visit dates.",
+    "The dates disagree between the portal and the fax.",
+    "The two sources conflict about the service date.",
+    "The new statement lists a different amount from the previous bill.",
+    "The provider summary contradicts the earlier note.",
+    "There is a discrepancy between the recorded treatment dates."
+  ],
+  "received": [
+    "The provider sent the complete treatment record through the portal.",
+    "The office received the full chart today.",
+    "A complete imaging packet arrived and includes the requested report.",
+    "We received all pages of the requested visit record.",
+    "The clinic delivered the full set of therapy notes.",
+    "The full records packet was received through the office inbox."
+  ]
+}
